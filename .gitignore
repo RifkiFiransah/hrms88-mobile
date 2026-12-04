@@ -2,6 +2,11 @@
 
 # dependencies
 node_modules/
+pages-web/
+.claude/
+CLAUDE.md
+.env
+AGENTS.md
 
 # Expo
 .expo/
