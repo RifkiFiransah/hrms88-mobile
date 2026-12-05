@@ -79,7 +79,7 @@ export default function JadwalShiftScreen({ navigation }: any) {
         tahun: tahunNum,
       });
       if (res.data?.status === 'success' && Array.isArray(res.data?.data)) {
-        setData(removeDuplicates(res.data.data));
+        setData(removeDuplicates(res.data?.data ?? []));
       } else {
         setData([]);
       }

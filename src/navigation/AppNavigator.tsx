@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { ActivityIndicator, View, StyleSheet, Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
@@ -22,6 +23,8 @@ const Tab = createBottomTabNavigator();
 export function MainTabs() {
   const theme = useThemeStore((s) => s.theme);
   const c = colors[theme];
+  const insets = useSafeAreaInsets();
+  const bottomInset = Math.max(insets.bottom, Platform.OS === 'android' ? 10 : 0);
 
   return (
     <Tab.Navigator
@@ -33,9 +36,9 @@ export function MainTabs() {
         tabBarStyle: {
           backgroundColor: c.card,
           borderTopColor: c.border,
-          height: Platform.OS === 'ios' ? 95 : 80,
-          paddingBottom: Platform.OS === 'ios' ? 32 : 16,
-          paddingTop: 10,
+          height: (Platform.OS === 'ios' ? 58 : 64) + bottomInset,
+          paddingBottom: bottomInset,
+          paddingTop: 8,
         },
         tabBarLabelStyle: {
           fontSize: 12,
@@ -72,7 +75,7 @@ export default function AppNavigator() {
 
   if (isLoading) {
     return (
-      <View style={styles.loadingContainer}>
+      <View style={[styles.loadingContainer, { backgroundColor: '#111827' }]}>
         <ActivityIndicator size="large" color="#3B82F6" />
       </View>
     );

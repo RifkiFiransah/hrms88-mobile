@@ -48,8 +48,8 @@ export default function LoginScreen() {
 
       console.log('Response Login:', response.data);
 
-      const token = response.data.token || response.data.data?.token;
-      const userData = response.data.data || {};
+      const token = response.data?.token || response.data?.data?.token;
+      const userData = response.data?.data || {};
 
       if (!token) {
         throw new Error('Token tidak ditemukan dari respon server');
@@ -81,7 +81,7 @@ export default function LoginScreen() {
     } catch (error: any) {
       console.error('Error Login:', error);
       const errorMessage =
-        error.response?.data?.message ||
+        error.response.data.message ||
         'Periksa kembali username dan password Anda';
       Alert.alert('Login Gagal', errorMessage);
     } finally {
@@ -91,14 +91,13 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: c.background }]}>
-      <StatusBar barStyle={useThemeStore.getState().theme === 'dark' ? 'light-content' : 'dark-content'} />
+      <StatusBar barStyle={c.background === '#111827' ? 'light-content' : 'dark-content'} />
       <ImageBackground
         source={require('../../assets/logos/kantorarmada.png')}
         style={styles.backgroundImage}
         resizeMode="cover"
       >
-        {/* Overlay agar form login tetap terbaca jelas */}
-        <View style={[styles.overlay, { backgroundColor: c.background + 'BF' }]} />
+        <View style={[styles.overlay, { backgroundColor: c.background + 'D9' }]} />
 
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -118,8 +117,8 @@ export default function LoginScreen() {
                 />
               </View>
 
-              <Text style={[styles.title, { color: c.text }]}>Selamat Datang</Text>
-              <Text style={[styles.subtitle, { color: c.textSecondary }]}>Human Resource Management System</Text>
+              <Text style={[styles.title, { color: c.text }]}>Masuk ke akun Anda</Text>
+              <Text style={[styles.subtitle, { color: c.textSecondary }]}>Gunakan akun karyawan yang sudah terdaftar.</Text>
 
               {/* Form */}
               <View style={styles.form}>
@@ -195,7 +194,7 @@ export default function LoginScreen() {
               {/* Footer */}
               <View style={[styles.footer, { borderTopColor: c.border }]}>
                 <Text style={[styles.footerText, { color: c.textSecondary }]}>
-                  © PT. Delapan Delapan Logistics x KP 56 FKOM UNIKU
+                  PT. Delapan Delapan Logistics
                 </Text>
               </View>
             </View>

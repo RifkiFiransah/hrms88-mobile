@@ -58,9 +58,9 @@ export default function AbsensiScreen() {
   const getServerNow = (): Date =>
     serverOffset !== null ? new Date(Date.now() + serverOffset) : new Date();
 
-  // ------------------------------------------------------------------
+
   // Init: load SecureStore data, GPS, absensi hari ini
-  // ------------------------------------------------------------------
+
   useEffect(() => {
     initAbsensiScreen();
     fetchServerTime();
@@ -144,15 +144,14 @@ export default function AbsensiScreen() {
     try {
       const formattedDate = getServerNow().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
       const res = await client.get(`/absensi-cek/${idKaryawan}/${formattedDate}`);
-      setDataAbsensiHariIni(res.data?.data || null);
+      setDataAbsensiHariIni(res.data?.data ?? null);
     } catch (err) {
       console.warn('Fetch absensi error:', err);
     }
   };
 
-  // ------------------------------------------------------------------
-  // Camera: open → capture → submit
-  // ------------------------------------------------------------------
+  // Camera flow: open → capture → submit
+
   const openCamera = async (type: 'IN' | 'OUT') => {
     if (!userLocation) {
       Alert.alert('Lokasi Belum Terdeteksi', 'Silakan refresh lokasi Anda terlebih dahulu.');
@@ -260,7 +259,7 @@ export default function AbsensiScreen() {
       if (!response.ok) throw new Error(result.message || `Server error (${response.status})`);
 
       Alert.alert(
-        'Berhasil! ✓',
+        'Berhasil ✓',
         `Absensi ${isIN ? 'Masuk' : 'Pulang'} berhasil dicatat.`,
         [{ text: 'OK', onPress: () => initAbsensiScreen() }]
       );
@@ -274,15 +273,15 @@ export default function AbsensiScreen() {
     }
   };
 
-  // ------------------------------------------------------------------
+
   // UI helpers
-  // ------------------------------------------------------------------
+
   const sudahMasuk = !!dataAbsensiHariIni?.jam_masuk;
   const sudahPulang = !!dataAbsensiHariIni?.jam_pulang;
 
-  // ------------------------------------------------------------------
+
   // Render: Camera view
-  // ------------------------------------------------------------------
+
   if (showCamera) {
     return (
       <View style={{ flex: 1, backgroundColor: '#000' }}>
@@ -312,9 +311,9 @@ export default function AbsensiScreen() {
     );
   }
 
-  // ------------------------------------------------------------------
+
   // Render: Preview photo (after capture, before submit)
-  // ------------------------------------------------------------------
+
   if (capturedUri && captureType) {
     return (
       <SafeAreaView style={[styles.container, { backgroundColor: c.background }]}>
@@ -350,9 +349,9 @@ export default function AbsensiScreen() {
     );
   }
 
-  // ------------------------------------------------------------------
+
   // Render: Main screen
-  // ------------------------------------------------------------------
+
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: c.background }]}>
       <StatusBar barStyle={useThemeStore.getState().theme === 'dark' ? 'light-content' : 'dark-content'} />
@@ -383,7 +382,7 @@ export default function AbsensiScreen() {
             <View style={[styles.infoRow, { marginTop: 4 }]}>
               <Ionicons name="time-outline" size={20} color="#34D399" />
               <Text style={[styles.infoLabel, { color: c.textSecondary }]}>Jam Masuk:</Text>
-              <Text style={[styles.infoValue, { color: '#34D399' }]}>{dataAbsensiHariIni.jam_masuk || '-'}</Text>
+              <Text style={[styles.infoValue, { color: '#34D399' }]}>{dataAbsensiHariIni?.jam_masuk || '-'}</Text>
             </View>
           ) : null}
           {sudahMasuk && (

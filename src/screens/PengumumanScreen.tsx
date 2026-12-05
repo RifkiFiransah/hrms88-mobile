@@ -40,7 +40,7 @@ export default function PengumumanScreen({ navigation }: any) {
         start_date: null,
         end_date: null,
       });
-      const rows = Array.isArray(res.data) ? res.data : res.data?.data || [];
+      const rows = Array.isArray(res.data) ? res.data : (res.data?.data ?? []);
       setList(rows);
     } catch (err) {
       console.warn('Error fetching pengumuman:', err);
@@ -140,14 +140,14 @@ export default function PengumumanScreen({ navigation }: any) {
             {selected ? (
               <ScrollView showsVerticalScrollIndicator={false}>
                 <Text style={[styles.dateLabel, { color: c.primary }]}>
-                  {formatTanggalIndo(selected.tanggal)}
+                  {formatTanggalIndo(selected?.tanggal)}
                 </Text>
                 <Text style={[styles.fullText, { color: c.text }]}>
-                  {stripHtml(selected.kegiatan) || '-'}
+                  {stripHtml(selected?.kegiatan) || '-'}
                 </Text>
-                {selected.lampiran ? (
+                {selected?.lampiran ? (
                   <Image
-                    source={{ uri: `${fileBase}/${selected.lampiran.replace(/^\//, '')}` }}
+                    source={{ uri: `${fileBase}/${selected?.lampiran?.replace(/^\//, '')}` }}
                     style={styles.lampiranImg}
                     resizeMode="contain"
                   />

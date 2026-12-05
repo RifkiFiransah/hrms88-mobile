@@ -809,10 +809,10 @@ const styles = StyleSheet.create({
   },
   avatarCircle: {
     width: 64, height: 64, borderRadius: 32,
-    backgroundColor: '#1E3A8A', justifyContent: 'center', alignItems: 'center',
-    borderWidth: 2, borderColor: '#3B82F6',
+    backgroundColor: '#E8F0FB', justifyContent: 'center', alignItems: 'center',
+    borderWidth: 1, borderColor: '#D7E5F8',
   },
-  avatarInitial: { fontSize: 26, fontWeight: 'bold', color: '#60A5FA' },
+  avatarInitial: { fontSize: 22, fontWeight: '700', color: '#2F6FDB' },
   nameText: {
     fontSize: 18, fontWeight: 'bold', color: '#F8FAFC',
     marginBottom: 2
@@ -822,10 +822,10 @@ const styles = StyleSheet.create({
     marginBottom: 6
   },
   roleBadge: {
-    alignSelf: 'flex-start', backgroundColor: '#1E3A8A',
-    paddingHorizontal: 10, paddingVertical: 3, borderRadius: 10,
+    alignSelf: 'flex-start', backgroundColor: '#E8F0FB',
+    paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10,
   },
-  roleBadgeText: { color: '#60A5FA', fontSize: 12, fontWeight: '600' },
+  roleBadgeText: { color: '#2F6FDB', fontSize: 12, fontWeight: '600' },
   sectionLabel: {
     fontSize: 12, fontWeight: '700', color: '#64748B',
     textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8, marginLeft: 4,
@@ -844,7 +844,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#1E293B', borderRadius: 14, height: 52,
     borderWidth: 1, borderColor: '#EF4444', marginBottom: 16,
   },
-  logoutText: { color: '#EF4444', fontSize: 16, fontWeight: 'bold' },
+  logoutText: { color: '#D45A5A', fontSize: 15, fontWeight: '700' },
   versionText: { textAlign: 'center', color: '#334155', fontSize: 12 },
 });
 
@@ -882,12 +882,12 @@ const modalStyles = StyleSheet.create({
   themeOptionTitle: { fontSize: 16, fontWeight: '700', marginBottom: 3 },
   themeOptionDesc: { fontSize: 12.5, lineHeight: 18 },
   infoCard: {
-    backgroundColor: '#1E293B', borderRadius: 16, padding: 16,
+    borderRadius: 16, padding: 16,
     borderWidth: 1, borderColor: '#334155', marginBottom: 16,
   },
   infoRow: {
     flexDirection: 'row', alignItems: 'center',
-    paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#334155',
+    paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#E5E7EB',
   },
   infoLabel: { fontSize: 12, color: '#64748B', marginBottom: 2 },
   infoValue: { fontSize: 14, fontWeight: '600', color: '#E2E8F0' },
@@ -902,30 +902,30 @@ const modalStyles = StyleSheet.create({
   },
   featureRow: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 12,
-    backgroundColor: '#1E293B', borderRadius: 12, padding: 14,
+    borderRadius: 12, padding: 14,
     marginBottom: 8, borderWidth: 1, borderColor: '#334155',
   },
   featureIconWrap: {
     width: 38, height: 38, borderRadius: 10,
-    backgroundColor: '#1E3A8A', justifyContent: 'center', alignItems: 'center',
+    backgroundColor: '#E8F0FB', justifyContent: 'center', alignItems: 'center',
   },
   featureTitle: { fontSize: 14, fontWeight: '600', color: '#F1F5F9', marginBottom: 2 },
   featureDesc: { fontSize: 12, color: '#64748B', lineHeight: 18 },
   stepRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, marginBottom: 10 },
   stepBadge: {
     width: 32, height: 32, borderRadius: 16,
-    backgroundColor: '#1E3A8A', justifyContent: 'center', alignItems: 'center',
+    backgroundColor: '#E8F0FB', justifyContent: 'center', alignItems: 'center',
   },
-  stepNo: { fontSize: 14, fontWeight: 'bold', color: '#60A5FA' },
+  stepNo: { fontSize: 14, fontWeight: '700', color: '#2F6FDB' },
   appLogoCircle: {
     width: 80, height: 80, borderRadius: 40,
-    backgroundColor: '#1E3A8A', justifyContent: 'center', alignItems: 'center', marginBottom: 12,
+    backgroundColor: '#E8F0FB', justifyContent: 'center', alignItems: 'center', marginBottom: 12,
   },
   appName: {
     fontSize: 22, fontWeight: 'bold', color: '#F8FAFC',
     marginBottom: 4
   },
-  appVersion: { fontSize: 13, color: '#6366F1', fontWeight: '600', marginBottom: 8 },
+  appVersion: { fontSize: 13, color: '#2F6FDB', fontWeight: '600', marginBottom: 8 },
   appDesc: {
     fontSize: 13, color: '#94A3B8',
     textAlign: 'center', lineHeight: 20
@@ -934,9 +934,9 @@ const modalStyles = StyleSheet.create({
   checkText: { fontSize: 13, color: '#CBD5E1', flex: 1, lineHeight: 20 },
   contactButton: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    backgroundColor: '#2563EB', borderRadius: 14, height: 50, marginTop: 20,
+    backgroundColor: '#2F6FDB', borderRadius: 12, minHeight: 48, marginTop: 20,
   },
-  contactButtonText: { color: '#fff', fontSize: 15, fontWeight: 'bold' },
+  contactButtonText: { color: '#fff', fontSize: 15, fontWeight: '700' },
 });
 
 // ─── Form Styles ──────────────────────────────────────────────────────────────
@@ -945,7 +945,7 @@ const formStyles = StyleSheet.create({
   avatarContainer: { alignItems: 'center', marginBottom: 24 },
   avatarCircle: {
     width: 80, height: 80, borderRadius: 40,
-    backgroundColor: '#1E3A8A', justifyContent: 'center', alignItems: 'center',
+    backgroundColor: '#E8F0FB', justifyContent: 'center', alignItems: 'center',
     borderWidth: 3, borderColor: '#3B82F6', marginBottom: 12,
   },
   avatarInitial: { fontSize: 32, fontWeight: 'bold', color: '#60A5FA' },
@@ -1007,7 +1007,7 @@ const formStyles = StyleSheet.create({
   pickerOption: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     paddingVertical: 14, paddingHorizontal: 8,
-    borderBottomWidth: 1, borderBottomColor: '#334155',
+    borderBottomWidth: 1, borderBottomColor: '#E5E7EB',
   },
   pickerOptionActive: { backgroundColor: 'rgba(59,130,246,0.08)', borderRadius: 10 },
   pickerOptionText: { fontSize: 15, color: '#E2E8F0' },
